@@ -1,0 +1,11 @@
+[MESSAGES CONTROL]
+disable = broad-exception-caught,
+          broad-exception-raised,
+          invalid-name,
+          missing-class-docstring,
+          missing-function-docstring,
+          too-few-public-methods,
+          too-many-locals
+
+[TYPECHECK]
+ignored-modules = PySide6
