@@ -1,0 +1,31 @@
+"""
+Run the toolbox.
+"""
+
+import sys
+
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QApplication
+
+import src.app_data as AppData
+
+from src.view_main import MainWindow
+
+
+def run_toolbox():
+    app = QApplication(sys.argv)
+    app.setOrganizationName(AppData.COMPANY)
+    app.setApplicationName(AppData.EXE_NAME)
+    icon = QIcon(str(AppData.ICON_PATH))
+    app.setWindowIcon(icon)
+
+    window = MainWindow(f'{AppData.APP_NAME} V{AppData.APP_VERSION}')
+    window.setWindowIcon(icon)
+    window.show()
+
+    sys.exit(app.exec())
+
+
+if __name__ == '__main__':
+
+    run_toolbox()

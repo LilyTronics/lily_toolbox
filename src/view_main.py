@@ -1,0 +1,134 @@
+"""
+Main view for the toolbox.
+"""
+
+from PySide6.QtCore import Qt
+from PySide6.QtCore import QSize
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QFrame
+from PySide6.QtWidgets import QHBoxLayout
+from PySide6.QtWidgets import QMainWindow
+from PySide6.QtWidgets import QPushButton
+from PySide6.QtWidgets import QScrollArea
+from PySide6.QtWidgets import QStackedWidget
+from PySide6.QtWidgets import QStyle
+from PySide6.QtWidgets import QVBoxLayout
+from PySide6.QtWidgets import QWidget
+
+from src.app_config import AppConfig
+from src.app_style import APP_STYLES
+from src.tool_registry import ToolsRegistry
+from src.view_message import ViewMessage
+
+import src.app_data as AppData
+
+
+class MainWindow(QMainWindow):
+
+    _MIN_SIZE = (900, 600)
+    _SPACING = 5
+    _ICON_SIZE = 48
+    _BUTTON_SIZE = _ICON_SIZE + 10
+
+
+    def __init__(self, title):
+        super().__init__()
+        config = AppConfig()
+
+        self.setWindowTitle(title)
+        self.setMinimumSize(*self._MIN_SIZE)
+
+        size = config.get_window_size()
+        if -1 not in size:
+            self.resize(*size)
+
+        self._buttons = []
+        self._stack = QStackedWidget()
+
+        central = QWidget()
+        self.setCentralWidget(central)
+        main_layout = QHBoxLayout(central)
+        main_layout.setContentsMargins(*([self._SPACING] * 4))
+        main_layout.setSpacing(self._SPACING)
+        main_layout.addWidget(self._create_sidebar())
+        main_layout.addWidget(self._stack)
+
+        self.setStyleSheet(APP_STYLES)
+
+        try:
+            # Load tools, if fail, show error page
+            tr = ToolsRegistry()
+            tools = tr.get_tools()
+            if len(tools) == 0:
+                raise Exception(f'No tools found in folder: {AppData.TOOLS_PATH}')
+            self._load_tools(tools)
+        except Exception as e:
+            self._stack.addWidget(ViewMessage(str(e)))
+
+        self.select_page(0)
+
+
+    ###########
+    # Private #
+    ###########
+
+    def _create_sidebar(self):
+        sidebar = QFrame()
+        sidebar.setFixedWidth(self._BUTTON_SIZE + 10)
+        sidebar.setObjectName('sidebar')
+
+        sidebar_layout = QVBoxLayout(sidebar)
+        sidebar_layout.setContentsMargins(0, 0, 0, 0)
+
+        scroll_area = QScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll_area.setFrameShape(QFrame.NoFrame)
+
+        scroll_content = QWidget()
+        scroll_content.setObjectName('scrollContent')
+
+        self._sidebar_buttons_layout = QVBoxLayout(scroll_content)
+        self._sidebar_buttons_layout.setContentsMargins(*([self._SPACING] * 4))
+        self._sidebar_buttons_layout.setSpacing(self._SPACING)
+
+        scroll_area.setWidget(scroll_content)
+
+        sidebar_layout.addWidget(scroll_area)
+
+        return sidebar
+
+    def _load_icon(self, icon_path):
+        full_path = icon_path / 'icon.png'
+        if full_path.is_file():
+            return QIcon(str(full_path))
+        return self.style().standardIcon(QStyle.StandardPixmap.SP_MessageBoxQuestion)
+
+    def _load_tools(self, tools):
+        for tool in tools:
+            self._stack.addWidget(tool.VIEW())
+            index = self._stack.count() - 1
+            button = QPushButton()
+            button.setToolTip(tool.NAME)
+            button.setFixedSize(self._BUTTON_SIZE, self._BUTTON_SIZE)
+            button.setIcon(self._load_icon(tool.PATH))
+            button.setIconSize(QSize(self._ICON_SIZE, self._ICON_SIZE))
+            button.clicked.connect(lambda checked=False, idx=index: self.select_page(idx))
+            self._sidebar_buttons_layout.addWidget(button)
+            self._buttons.append(button)
+        self._sidebar_buttons_layout.addStretch()
+
+    def select_page(self, index):
+        self._stack.setCurrentIndex(index)
+        for i, button in enumerate(self._buttons):
+            button.setProperty('selected', i == index)
+            button.style().unpolish(button)
+            button.style().polish(button)
+
+
+if __name__ == '__main__':
+
+    from main import run_toolbox
+
+    run_toolbox()
