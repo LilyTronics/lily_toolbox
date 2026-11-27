@@ -35,7 +35,7 @@ def build_exe():
             '--windowed',
             '--contents-directory', 'lib',
             '--add-data', 'src/app.ico;.',
-            '--name', AppData.APP_NAME,
+            '--name', AppData.EXE_NAME,
             '--version-file', 'version_info.txt',
             '--icon=src/app.ico',
             'src/main.py'
@@ -43,14 +43,20 @@ def build_exe():
         check=True,
     )
 
+    print("Rename folder")
+    release_folder = f'dist/{AppData.EXE_NAME}_windows_portable_{AppData.APP_VERSION}'
+    shutil.move(f'dist/{AppData.EXE_NAME}', release_folder)
+    print('Create release with examples')
+    with_examples_folder = f'{release_folder}_with_examples'
+    shutil.copytree(release_folder, with_examples_folder)
     print('Copy tools for testing')
-    shutil.copytree('tools', 'dist/Lily Toolbox/tools')
+    shutil.copytree('tools', f'{with_examples_folder}/tools')
 
     print('Remove build output')
     for folder in ['build']:
         if Path(folder).exists():
             shutil.rmtree(folder)
-    for filename in ['version_info.txt', f'{AppData.APP_NAME}.spec']:
+    for filename in ['version_info.txt', f'{AppData.EXE_NAME}.spec']:
         if Path(filename).exists():
             Path(filename).unlink()
 
