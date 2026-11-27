@@ -33,15 +33,21 @@ class MainWindow(QMainWindow):
 
     def __init__(self, title):
         super().__init__()
-        config = AppConfig()
-
         self.setWindowTitle(title)
         self.setMinimumSize(*self._MIN_SIZE)
 
+        # Restore window settings
+        config = AppConfig()
         size = config.get_window_size()
         if -1 not in size:
             self.resize(*size)
+        pos = config.get_window_position()
+        if -1 not in pos:
+            self.move(*pos)
+        if config.get_window_maximized():
+            self.showMaximized()
 
+        # Build layout
         self._buttons = []
         self._stack = QStackedWidget()
 
@@ -55,6 +61,7 @@ class MainWindow(QMainWindow):
 
         self.setStyleSheet(APP_STYLES)
 
+        # Load tools
         try:
             # Load tools, if fail, show error page
             tr = ToolsRegistry()
@@ -65,8 +72,8 @@ class MainWindow(QMainWindow):
         except Exception as e:
             self._stack.addWidget(ViewMessage(str(e)))
 
-        self.select_page(0)
-
+        # Default to first page
+        self._select_page(0)
 
     ###########
     # Private #
@@ -114,17 +121,29 @@ class MainWindow(QMainWindow):
             button.setFixedSize(self._BUTTON_SIZE, self._BUTTON_SIZE)
             button.setIcon(self._load_icon(tool.PATH))
             button.setIconSize(QSize(self._ICON_SIZE, self._ICON_SIZE))
-            button.clicked.connect(lambda checked=False, idx=index: self.select_page(idx))
+            button.clicked.connect(lambda checked=False, idx=index: self._select_page(idx))
             self._sidebar_buttons_layout.addWidget(button)
             self._buttons.append(button)
         self._sidebar_buttons_layout.addStretch()
 
-    def select_page(self, index):
+    def _select_page(self, index):
         self._stack.setCurrentIndex(index)
         for i, button in enumerate(self._buttons):
             button.setProperty('selected', i == index)
             button.style().unpolish(button)
             button.style().polish(button)
+
+    #############
+    # Overrides #
+    #############
+
+    def closeEvent(self, event):
+        config = AppConfig()
+        config.store_window_maximized(self.isMaximized())
+        if not self.isMaximized():
+            config.store_window_size(self.width(), self.height())
+            config.store_window_position(self.x(), self.y())
+        super().closeEvent(event)
 
 
 if __name__ == '__main__':

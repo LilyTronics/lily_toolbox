@@ -12,12 +12,17 @@ EXE_NAME = 'LilyToolbox'
 APP_NAME = 'Lily Toolbox'
 APP_VERSION = '1.0.0'
 
+# When run as python code in VS code
 APP_PATH = Path(__file__).parent.parent
 ICON_PATH = APP_PATH / 'src' /  'app.ico'
+
 if getattr(sys, 'frozen', False):
+    # Override in case the app is run as executable
     APP_PATH = Path(sys.executable).parent
     ICON_PATH = APP_PATH / 'lib' /  'app.ico'
+    # Add app path to pyhon so dynamic imports work
     sys.path.insert(0, str(APP_PATH))
+
 TOOLS_PATH = APP_PATH / 'tools'
 
 
