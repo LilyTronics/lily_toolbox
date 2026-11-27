@@ -1,9 +1,13 @@
 # Python stuff
-/.venv
+/.venv/
 **/*.pyc
 
 # Temporary files
-/temp/*
+/temp/
 
 # Build output
-/dist
+/dist/
+
+# Toolbox executable and lib
+/lib/
+/LilyToolbox.exe
