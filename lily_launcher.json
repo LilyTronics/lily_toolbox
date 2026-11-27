@@ -1,0 +1,18 @@
+{
+	"Development projects": {
+		"name": "Lily Toolbox",
+		"icon": "folder.png",
+		"items": [
+			{
+				"name": "Project folder",
+				"icon": "folder.png",
+				"command": "C:\\Workspace\\git_projects\\lily_toolbox"
+			},
+			{
+				"name": "Code",
+				"icon": "code.png",
+				"command": "C:\\Workspace\\git_projects\\lily_toolbox\\lily_toolbox.code-workspace"
+			}
+		]
+	}
+}
