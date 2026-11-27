@@ -1,0 +1,9 @@
+# Python stuff
+/.venv
+**/*.pyc
+
+# Temporary files
+/temp/*
+
+# Build output
+/dist
