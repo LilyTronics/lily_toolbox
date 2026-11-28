@@ -10,7 +10,7 @@ from pathlib import Path
 COMPANY = 'LilyTronics'
 EXE_NAME = 'LilyToolbox'
 APP_NAME = 'Lily Toolbox'
-APP_VERSION = '1.0.0'
+APP_VERSION = '1.1.0'
 
 # When run as python code in VS code
 APP_PATH = Path(__file__).parent.parent
@@ -24,6 +24,7 @@ if getattr(sys, 'frozen', False):
     sys.path.insert(0, str(APP_PATH))
 
 TOOLS_PATH = APP_PATH / 'tools'
+USER_CONFIG = APP_PATH / 'user_config.json'
 
 
 if __name__ == '__main__':

@@ -2,10 +2,15 @@
 Application styles.
 """
 
+from src.user_config import UserConfig
+
+
+uc = UserConfig()
+
 APP_STYLES = """
 #sidebar {
     border-radius: 8px;
-    background-color: #252526;
+    background-color: %s;
 }
 
 QScrollArea {
@@ -21,15 +26,25 @@ QPushButton {
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: white;
-    font-size: 20px;
+    background-color: %s;
 }
 
 QPushButton:hover {
-    background-color: #3a3d41;
+    background-color: %s;
 }
 
 QPushButton[selected="true"] {
-    background-color: #0078d4;
+    background-color: %s;
 }
-"""
+
+""" % (
+    uc.get_sidebar_color(),
+    uc.get_button_color(),
+    uc.get_button_hover_color(),
+    uc.get_button_selected_color()
+)
+
+
+if __name__ == '__main__':
+
+    print(APP_STYLES)

@@ -9,17 +9,19 @@ from PySide6.QtWidgets import QApplication
 
 import src.app_data as AppData
 
+from src.user_config import UserConfig
 from src.view_main import MainWindow
 
 
 def run_toolbox():
+    uc = UserConfig()
     app = QApplication(sys.argv)
     app.setOrganizationName(AppData.COMPANY)
     app.setApplicationName(AppData.EXE_NAME)
     icon = QIcon(str(AppData.ICON_PATH))
     app.setWindowIcon(icon)
 
-    window = MainWindow(f'{AppData.APP_NAME} V{AppData.APP_VERSION}')
+    window = MainWindow(f'{uc.get_app_name()} V{AppData.APP_VERSION}')
     window.setWindowIcon(icon)
     window.show()
 

@@ -18,6 +18,7 @@ from PySide6.QtWidgets import QWidget
 from src.app_config import AppConfig
 from src.app_style import APP_STYLES
 from src.tool_registry import ToolsRegistry
+from src.user_config import UserConfig
 from src.view_message import ViewMessage
 
 import src.app_data as AppData
@@ -27,14 +28,17 @@ class MainWindow(QMainWindow):
 
     _MIN_SIZE = (900, 600)
     _SPACING = 5
-    _ICON_SIZE = 48
-    _BUTTON_SIZE = _ICON_SIZE + 10
-
 
     def __init__(self, title):
         super().__init__()
         self.setWindowTitle(title)
         self.setMinimumSize(*self._MIN_SIZE)
+
+        # Get user config
+        uc = UserConfig()
+        self._icon_size = uc.get_icon_size()
+        self._button_size = self._icon_size + 2 * self._SPACING
+        self._sidebar_width = self._button_size + 2 * self._SPACING
 
         # Restore window settings
         config = AppConfig()
@@ -81,7 +85,7 @@ class MainWindow(QMainWindow):
 
     def _create_sidebar(self):
         sidebar = QFrame()
-        sidebar.setFixedWidth(self._BUTTON_SIZE + 10)
+        sidebar.setFixedWidth(self._sidebar_width)
         sidebar.setObjectName('sidebar')
 
         sidebar_layout = QVBoxLayout(sidebar)
@@ -118,9 +122,9 @@ class MainWindow(QMainWindow):
             index = self._stack.count() - 1
             button = QPushButton()
             button.setToolTip(tool.NAME)
-            button.setFixedSize(self._BUTTON_SIZE, self._BUTTON_SIZE)
+            button.setFixedSize(self._button_size, self._button_size)
             button.setIcon(self._load_icon(tool.PATH))
-            button.setIconSize(QSize(self._ICON_SIZE, self._ICON_SIZE))
+            button.setIconSize(QSize(self._icon_size, self._icon_size))
             button.clicked.connect(lambda checked=False, idx=index: self._select_page(idx))
             self._sidebar_buttons_layout.addWidget(button)
             self._buttons.append(button)

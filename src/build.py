@@ -35,6 +35,7 @@ def build_exe():
             '--windowed',
             '--contents-directory', 'lib',
             '--add-data', 'src/app.ico;.',
+            '--add-data', 'src/user_config;.',
             '--name', AppData.EXE_NAME,
             '--version-file', 'version_info.txt',
             '--icon=src/app.ico',

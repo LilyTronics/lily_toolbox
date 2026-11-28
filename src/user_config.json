@@ -1,0 +1,8 @@
+{
+    "app_name": "Test toolbox",
+    "icon_size": 32,
+    "sidebar_color": "#006600",
+    "button_color": "#009900",
+    "button_hover_color": "#00CC00",
+    "button_selected_color": "#00FF00"
+}
