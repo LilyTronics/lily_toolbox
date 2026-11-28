@@ -36,6 +36,7 @@ def build_exe():
             '--contents-directory', 'lib',
             '--add-data', 'src/app.ico;.',
             '--add-data', 'src/user_config.json;.',
+            '--add-data', 'update_toolbox.ps1;.',
             '--name', AppData.EXE_NAME,
             '--version-file', 'version_info.txt',
             '--icon=src/app.ico',
