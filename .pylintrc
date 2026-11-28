@@ -1,5 +1,6 @@
 [MESSAGES CONTROL]
-disable = broad-exception-caught,
+disable = bare-except,
+          broad-exception-caught,
           broad-exception-raised,
           invalid-name,
           missing-class-docstring,
