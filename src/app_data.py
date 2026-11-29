@@ -10,7 +10,7 @@ from pathlib import Path
 COMPANY = 'LilyTronics'
 EXE_NAME = 'LilyToolbox'
 APP_NAME = 'Lily Toolbox'
-APP_VERSION = '1.1.0'
+APP_VERSION = '1.2.0'
 
 # When run as python code in VS code
 APP_PATH = Path(__file__).parent.parent
