@@ -13,6 +13,7 @@ class ViewMessage(QWidget):
     def __init__(self, message):
         super().__init__()
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
         label = QLabel(message)
         label.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         label.setStyleSheet('font-size: 16px;')

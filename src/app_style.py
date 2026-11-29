@@ -13,6 +13,20 @@ APP_STYLES = """
     background-color: %s;
 }
 
+#titlebar {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-size: 16px;
+    background-color: %s;
+    color: #fff;
+}
+
+#toolview {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border: 2px solid %s;
+}
+
 QScrollArea {
     border: none;
     background: transparent;
@@ -38,6 +52,8 @@ QPushButton[selected="true"] {
 }
 
 """ % (
+    uc.get_sidebar_color(),
+    uc.get_sidebar_color(),
     uc.get_sidebar_color(),
     uc.get_button_color(),
     uc.get_button_hover_color(),

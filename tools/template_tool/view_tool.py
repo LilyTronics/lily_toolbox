@@ -15,6 +15,7 @@ class ViewTemplate(QWidget):
 
         # Layout depends on tool, define your layout here
         layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
         label = QLabel('Template tool')
         label.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         label.setStyleSheet('font-size: 16px;')

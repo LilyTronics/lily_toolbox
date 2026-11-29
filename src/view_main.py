@@ -16,10 +16,10 @@ from PySide6.QtWidgets import QVBoxLayout
 from PySide6.QtWidgets import QWidget
 
 from src.app_config import AppConfig
-from src.app_style import APP_STYLES
 from src.tool_registry import ToolsRegistry
 from src.user_config import UserConfig
 from src.view_message import ViewMessage
+from src.view_tool_page import ViewToolPage
 
 import src.app_data as AppData
 
@@ -62,8 +62,6 @@ class MainWindow(QMainWindow):
         main_layout.setSpacing(self._SPACING)
         main_layout.addWidget(self._create_sidebar())
         main_layout.addWidget(self._stack)
-
-        self.setStyleSheet(APP_STYLES)
 
         # Load tools
         try:
@@ -118,7 +116,7 @@ class MainWindow(QMainWindow):
 
     def _load_tools(self, tools):
         for tool in tools:
-            self._stack.addWidget(tool.VIEW())
+            self._stack.addWidget(ViewToolPage(tool.NAME, tool.VIEW()))
             index = self._stack.count() - 1
             button = QPushButton()
             button.setToolTip(tool.NAME)

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication
 
 import src.app_data as AppData
 
+from src.app_style import APP_STYLES
 from src.user_config import UserConfig
 from src.view_main import MainWindow
 
@@ -20,6 +21,7 @@ def run_toolbox():
     app.setApplicationName(AppData.EXE_NAME)
     icon = QIcon(str(AppData.ICON_PATH))
     app.setWindowIcon(icon)
+    app.setStyleSheet(APP_STYLES)
 
     window = MainWindow(f'{uc.get_app_name()} V{AppData.APP_VERSION}')
     window.setWindowIcon(icon)
