@@ -15,7 +15,6 @@ class ViewTemplate(QWidget):
 
         # Layout depends on tool, define your layout here
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
         label = QLabel('Template tool')
         label.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         label.setStyleSheet('font-size: 16px;')
@@ -24,13 +23,6 @@ class ViewTemplate(QWidget):
 
 if __name__ == '__main__':
 
-    import sys
+    from tools.test_tool import run_tool
 
-    from PySide6.QtWidgets import QApplication
-
-    app = QApplication(sys.argv)
-    widget = ViewTemplate()
-    widget.resize(600, 400)
-    widget.show()
-
-    sys.exit(app.exec())
+    run_tool(ViewTemplate)

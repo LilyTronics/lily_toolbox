@@ -2,7 +2,7 @@
 Tool info.
 """
 
-from tools.template_tool.view_tool import ViewTemplate
+from tools.template_tool.view_template import ViewTemplate
 
 
 class ToolInfo:
