@@ -119,6 +119,7 @@ class MainWindow(QMainWindow):
             self._stack.addWidget(ViewToolPage(tool.NAME, tool.VIEW()))
             index = self._stack.count() - 1
             button = QPushButton()
+            button.setObjectName('toolbutton')
             button.setToolTip(tool.NAME)
             button.setFixedSize(self._button_size, self._button_size)
             button.setIcon(self._load_icon(tool.PATH))

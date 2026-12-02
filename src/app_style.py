@@ -36,18 +36,18 @@ QScrollArea {
     background: transparent;
 }
 
-QPushButton {
+#toolbutton {
     border: none;
     border-radius: 8px;
     background: transparent;
     background-color: %s;
 }
 
-QPushButton:hover {
+#toolbutton:hover {
     background-color: %s;
 }
 
-QPushButton[selected="true"] {
+#toolbutton[selected="true"] {
     background-color: %s;
 }
 
