@@ -40,6 +40,8 @@ def build_exe():
             '--name', AppData.EXE_NAME,
             '--version-file', 'version_info.txt',
             '--icon=src/app.ico',
+            # Extra libraries
+            '--hidden-import=xmlrpc.client',
             'src/main.py'
         ],
         check=True,
