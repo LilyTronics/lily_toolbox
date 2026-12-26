@@ -5,6 +5,7 @@ Main view for the toolbox.
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import QApplication
 from PySide6.QtWidgets import QFrame
 from PySide6.QtWidgets import QHBoxLayout
 from PySide6.QtWidgets import QMainWindow
@@ -27,18 +28,20 @@ import src.app_data as AppData
 class MainWindow(QMainWindow):
 
     _MIN_SIZE = (900, 600)
-    _SPACING = 5
 
     def __init__(self, title):
         super().__init__()
         self.setWindowTitle(title)
         self.setMinimumSize(*self._MIN_SIZE)
 
+        app = QApplication.instance()
+        self._box_spacing = app.common.gui_sizes.BOX_SPACING
+
         # Get user config
         uc = UserConfig()
         self._icon_size = uc.get_icon_size()
-        self._button_size = self._icon_size + 2 * self._SPACING
-        self._sidebar_width = self._button_size + 2 * self._SPACING
+        self._button_size = self._icon_size + 2 * self._box_spacing
+        self._sidebar_width = self._button_size + 2 * self._box_spacing
 
         # Restore window settings
         config = AppConfig()
@@ -58,8 +61,8 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         main_layout = QHBoxLayout(central)
-        main_layout.setContentsMargins(*([self._SPACING] * 4))
-        main_layout.setSpacing(self._SPACING)
+        main_layout.setContentsMargins(*([self._box_spacing] * 4))
+        main_layout.setSpacing(self._box_spacing)
         main_layout.addWidget(self._create_sidebar())
         main_layout.addWidget(self._stack)
 
@@ -99,8 +102,8 @@ class MainWindow(QMainWindow):
         scroll_content.setObjectName('scrollContent')
 
         self._sidebar_buttons_layout = QVBoxLayout(scroll_content)
-        self._sidebar_buttons_layout.setContentsMargins(*([self._SPACING] * 4))
-        self._sidebar_buttons_layout.setSpacing(self._SPACING)
+        self._sidebar_buttons_layout.setContentsMargins(*([self._box_spacing] * 4))
+        self._sidebar_buttons_layout.setSpacing(self._box_spacing)
 
         scroll_area.setWidget(scroll_content)
 
