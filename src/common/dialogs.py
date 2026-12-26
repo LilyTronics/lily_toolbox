@@ -38,6 +38,20 @@ class Dialogs:
 
         return file_path
 
+    @staticmethod
+    def show_open_file_dialog(parent, title, file_filter='All Files (*.*)'):
+        file_path = None
+        dialog = QFileDialog(parent)
+        dialog.setWindowTitle(title)
+        dialog.setAcceptMode(QFileDialog.AcceptOpen)
+        dialog.setFileMode(QFileDialog.ExistingFile)
+        dialog.setNameFilter(file_filter)
+
+        if dialog.exec():
+            file_path = dialog.selectedFiles()[0]
+
+        return file_path
+
 
 if __name__ == '__main__':
 
@@ -87,6 +101,9 @@ if __name__ == '__main__':
         )
 
     filename = Dialogs.show_save_file_dialog(None, 'Save file test')
+    print(filename)
+
+    filename = Dialogs.show_open_file_dialog(None, 'Open file test')
     print(filename)
 
     app.quit()
