@@ -13,6 +13,8 @@ from src.app_style import APP_STYLES
 from src.user_config import UserConfig
 from src.view_main import MainWindow
 
+from src.common.common import Common
+
 
 def run_toolbox():
     uc = UserConfig()
@@ -22,6 +24,7 @@ def run_toolbox():
     icon = QIcon(str(AppData.ICON_PATH))
     app.setWindowIcon(icon)
     app.setStyleSheet(APP_STYLES)
+    app.common = Common
 
     window = MainWindow(f'{uc.get_app_name()} V{AppData.APP_VERSION}')
     window.setWindowIcon(icon)
