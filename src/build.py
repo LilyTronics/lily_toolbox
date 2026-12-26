@@ -28,12 +28,16 @@ def build_exe():
     with open('version_info.txt', 'w', encoding='utf-8') as fp:
         fp.write(content)
 
+    # Clean __pycache__ in common folder
+    shutil.rmtree('src/common/__pycache__')
+
     print('Run PyInstaller')
     subprocess.run(
         [
             'pyinstaller',
             '--windowed',
             '--contents-directory', 'lib',
+            '--add-data', 'src/common:common',
             '--add-data', 'src/app.ico;.',
             '--add-data', 'src/user_config.json;.',
             '--add-data', 'update_toolbox.ps1;.',
