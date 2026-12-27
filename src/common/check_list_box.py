@@ -25,6 +25,8 @@ class CheckListBox(QListWidget):
 
     def set_checked_strings(self, items):
         for i in range(self.count()):
+            self.item(i).setCheckState(Qt.CheckState.Unchecked)
+        for i in range(self.count()):
             if self.item(i).text() in items:
                 self.item(i).setCheckState(Qt.CheckState.Checked)
 
