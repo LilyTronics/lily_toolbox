@@ -2,11 +2,11 @@
 Class containing the common componets.
 """
 
-from src.common.check_list_box import CheckListBox
-from src.common.console_widget import ConsoleWidget
-from src.common.dialogs import Dialogs
-from src.common.gui_sizes import GuiSizes
-from src.common.gui_workers import GuiWorkers
+from common.check_list_box import CheckListBox
+from common.console_widget import ConsoleWidget
+from common.dialogs import Dialogs
+from common.gui_sizes import GuiSizes
+from common.gui_workers import GuiWorkers
 
 
 class Common:
