@@ -9,6 +9,8 @@ from pathlib import Path
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
+from src.common.common import Common
+
 
 def run_tool(tool_view, size=(600, 400), pos=(100, 50)):
     # Icon is in lib folder
@@ -17,8 +19,10 @@ def run_tool(tool_view, size=(600, 400), pos=(100, 50)):
     app = QApplication(sys.argv)
     app.setApplicationName('Test Tool App')
     app.setWindowIcon(QIcon(str(icon_path)))
+    app.common = Common
 
     widget = tool_view()
+    widget.setContentsMargins(*([app.common.gui_sizes.BOX_SPACING] * 4))
     widget.resize(*size)
     widget.move(*pos)
     widget.show()
